@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tandem Car Hub | Premium Auto Detailing & Customization Winnipeg</title>
+<meta name="description" content="Winnipeg's premier automotive customization shop. Ceramic coating, PPF, window tint, vinyl wraps, premium detailing & more. 1995 Brookside Blvd, Unit 109 & 110.">
+<meta name="keywords" content="Auto Detailing Winnipeg, Ceramic Coating Winnipeg, PPF Winnipeg, Window Tint Winnipeg, Car Wrapping Winnipeg, Vehicle Customization Winnipeg, Headlight Restoration Winnipeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --graphite:#111111;
+  --charcoal:#1a1a1a;
+  --dark:#222222;
+  --mid:#333333;
+  --steel:#555555;
+  --silver:#888888;
+  --light:#bbbbbb;
+  --white:#f5f5f5;
+  --pure:#ffffff;
+  --red:#c8102e;
+  --red-dim:#8a0a1f;
+  --red-glow:rgba(200,16,46,0.15);
+  --font-head:'Barlow Condensed',sans-serif;
+  --font-body:'Barlow',sans-serif;
+  --font-ui:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:var(--font-body);
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:none;border:none;background:none;font:inherit;color:inherit}
+
+/* CUSTOM CURSOR */
+.cursor{
+  width:10px;height:10px;
+  background:var(--red);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9999;
+  transition:transform 0.1s ease,width 0.2s ease,height 0.2s ease,background 0.2s ease;
+  transform:translate(-50%,-50%);
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:all 0.15s ease;
+}
+.cursor.hover{width:40px;height:40px;background:transparent;border:1px solid var(--red)}
+.cursor-ring.hover{opacity:0}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:1000;
+  padding:0 48px;
+  height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background 0.4s ease, backdrop-filter 0.4s ease;
+}
+nav.scrolled{
+  background:rgba(10,10,10,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.nav-logo{
+  font-family:var(--font-head);
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo span{color:var(--red)}
+.nav-links{
+  display:flex;gap:40px;
+  font-family:var(--font-ui);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--light);
+}
+.nav-links a{transition:color 0.2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{
+  font-family:var(--font-ui);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  padding:10px 24px;
+  border:1px solid var(--red);
+  color:var(--white);
+  background:transparent;
+  transition:background 0.25s,color 0.25s;
+}
+.nav-cta:hover{background:var(--red);color:var(--pure)}
+
+/* HERO */
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  min-height:700px;
+  overflow:hidden;
+  display:flex;align-items:flex-end;
+  background:var(--black);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg, rgba(10,10,10,0.2) 0%, rgba(10,10,10,0.0) 30%, rgba(10,10,10,0.6) 70%, rgba(10,10,10,1) 100%),
+    linear-gradient(90deg, rgba(10,10,10,0.6) 0%, transparent 60%);
+  z-index:1;
+}
+.hero-img-scene{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 60% 40%, #1e1e1e 0%, #0a0a0a 70%);
+  overflow:hidden;
+}
+/* Simulated cinematic car scene using CSS */
+.hero-car-silhouette{
+  position:absolute;
+  bottom:0;right:-5%;
+  width:75%;height:85%;
+  background:
+    linear-gradient(135deg, #1c1c1c 0%, #0f0f0f 40%, #080808 100%);
+  clip-path: polygon(5% 100%, 5% 60%, 8% 50%, 12% 42%, 18% 35%, 28% 28%, 42% 24%, 52% 22%, 65% 22%, 75% 24%, 85% 30%, 92% 38%, 97% 45%, 100% 50%, 100% 100%);
+}
+.hero-light-sweep{
+  position:absolute;
+  top:10%;left:20%;
+  width:60%;height:40%;
+  background:radial-gradient(ellipse at center, rgba(200,16,46,0.08) 0%, transparent 70%);
+  animation:sweep 6s ease-in-out infinite alternate;
+}
+@keyframes sweep{
+  0%{transform:translateX(-10%) scaleX(0.8);opacity:0.5}
+  100%{transform:translateX(10%) scaleX(1.2);opacity:1}
+}
+.hero-grid-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size:80px 80px;
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 80px 80px;
+  max-width:900px;
+}
+.hero-eyebrow{
+  font-family:var(--font-ui);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--red);
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+  opacity:0;
+  animation:fadeUp 0.8s 0.3s ease forwards;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--red);display:block}
+.hero-h1{
+  font-family:var(--font-head);
+  font-size:clamp(72px,10vw,140px);
+  font-weight:900;
+  line-height:0.88;
+  text-transform:uppercase;
+  letter-spacing:-0.01em;
+  margin-bottom:32px;
+  opacity:0;
+  animation:fadeUp 0.9s 0.5s ease forwards;
+}
+.hero-h1 em{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.25);
+  font-style:normal;
+  display:block;
+}
+.hero-sub{
+  font-family:var(--font-body);
+  font-size:15px;
+  font-weight:300;
+  color:var(--silver);
+  line-height:1.7;
+  max-width:380px;
+  margin-bottom:44px;
+  opacity:0;
+  animation:fadeUp 0.9s 0.7s ease forwards;
+}
+.hero-actions{
+  display:flex;align-items:center;gap:32px;
+  opacity:0;
+  animation:fadeUp 0.9s 0.9s ease forwards;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 36px;
+  background:var(--red);
+  color:var(--pure);
+  font-family:var(--font-ui);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  transition:background 0.25s, transform 0.2s;
+}
+.btn-primary:hover{background:#e8001a;transform:translateY(-1px)}
+.btn-ghost{
+  font-family:var(--font-ui);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--light);
+  display:flex;align-items:center;gap:8px;
+  transition:color 0.2s;
+}
+.btn-ghost:hover{color:var(--white)}
+.btn-ghost svg{transition:transform 0.2s}
+.btn-ghost:hover svg{transform:translateX(4px)}
+.hero-scroll-indicator{
+  position:absolute;bottom:40px;right:80px;
+  z-index:2;
+  font-family:var(--font-ui);
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--steel);
+  writing-mode:vertical-rl;
+  display:flex;align-items:center;gap:16px;
+  opacity:0;
+  animation:fadeIn 1s 1.4s ease forwards;
+}
+.hero-scroll-indicator::after{
+  content:'';width:1px;height:60px;
+  background:linear-gradient(var(--steel),transparent);
+}
+.hero-stats{
+  position:absolute;right:80px;top:50%;transform:translateY(-50%);
+  z-index:2;
+  display:flex;flex-direction:column;gap:32px;
+  opacity:0;
+  animation:fadeIn 1s 1.2s ease forwards;
+}
+.hero-stat{
+  text-align:right;
+}
+.hero-stat-num{
+  font-family:var(--font-head);
+  font-size:40px;
+  font-weight:900;
+  line-height:1;
+  color:var(--white);
+}
+.hero-stat-num span{color:var(--red);font-size:24px}
+.hero-stat-label{
+  font-family:var(--font-ui);
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--steel);
+  margin-top:4px;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ABOUT */
+.about{
+  position:relative;
+  padding:160px 0;
+  overflow:hidden;
+}
+.about-bg-text{
+  position:absolute;
+  top:50%;left:-2%;
+  transform:translateY(-50%);
+  font-family:var(--font-head);
+  font-size:clamp(120px,18vw,220px);
+  font-weight:900;
+  text-transform:uppercase;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.04);
+  letter-spacing:-0.02em;
+  white-space:nowrap;
+  pointer-events:none;
+  user-select:none;
+}
+.about-inner{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 80px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+.about-visual{
+  position:relative;
+}
+.about-img-frame{
+  position:relative;
+  aspect-ratio:3/4;
+  background:var(--charcoal);
+  overflow:hidden;
+}
+.about-img-frame::before{
+  content:'';
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg, rgba(200,16,46,0.06) 0%, transparent 60%),
+    linear-gradient(180deg, transparent 60%, rgba(10,10,10,0.8) 100%);
+  z-index:1;
+}
+.about-img-inner{
+  width:100%;height:100%;
+  background:
+    radial-gradient(ellipse at 30% 30%, #2a2a2a 0%, #111 50%, #080808 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+/* Ceramic coating water bead visualization */
+.water-beads{
+  position:relative;
+  width:100%;height:100%;
+  overflow:hidden;
+}
+.bead{
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(ellipse at 35% 25%, rgba(255,255,255,0.9), rgba(200,220,255,0.3) 60%, transparent);
+  box-shadow:inset -2px -2px 4px rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.5);
+}
+.surface-sheen{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(120deg, transparent 30%, rgba(200,16,46,0.05) 45%, transparent 55%),
+    linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 50%, #080808 100%);
+}
+.about-float-tag{
+  position:absolute;
+  bottom:-24px;right:-24px;
+  background:var(--red);
+  padding:24px 28px;
+  z-index:2;
+}
+.about-float-tag-num{
+  font-family:var(--font-head);
+  font-size:48px;
+  font-weight:900;
+  line-height:1;
+  color:var(--pure);
+}
+.about-float-tag-text{
+  font-family:var(--font-ui);
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.7);
+  margin-top:4px;
+}
+.about-line-accent{
+  position:absolute;top:-24px;left:-24px;
+  width:80px;height:80px;
+  border-top:1px solid rgba(200,16,46,0.4);
+  border-left:1px solid rgba(200,16,46,0.4);
+}
+.about-text{
+  padding-left:40px;
+}
+.section-eyebrow{
+  font-family:var(--font-ui);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--red);
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-eyebrow::before{content:'';width:24px;height:1px;background:var(--red);display:block}
+.about-h2{
+  font-family:var(--font-head);
+  font-size:clamp(42px,5vw,68px);
+  font-weight:900;
+  line-height:0.92;
+  text-transform:uppercase;
+  margin-bottom:36px;
+}
+.about-h2 em{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.3);
+  font-style:normal;
+  display:block;
+}
+.about-body{
+  font-size:15px;
+  line-height:1.85;
+  color:var(--silver);
+  margin-bottom:48px;
+}
+.about-facts{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2px;
+  margin-top:48px;
+}
+.fact-item{
+  padding:24px;
+  background:var(--charcoal);
+  border-left:2px solid transparent;
+  transition:border-color 0.3s, background 0.3s;
+}
+.fact-item:hover{border-color:var(--red);background:var(--dark)}
+.fact-num{
+  font-family:var(--font-head);
+  font-size:36px;
+  font-weight:900;
+  color:var(--white);
+}
+.fact-num em{color:var(--red);font-style:normal;font-size:24px}
+.fact-label{
+  font-family:var(--font-ui);
+  font-size:10px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--steel);
+  margin-top:4px;
+}
+
+/* SERVICES */
+.services{
+  position:relative;
+  padding:160px 0;
+  background:var(--graphite);
+  overflow:hidden;
+}
+.services-header{
+  max-width:1400px;
+  margin:0 auto 80px;
+  padding:0 80px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+}
+.services-h2{
+  font-family:var(--font-head);
+  font-size:clamp(48px,6vw,80px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:0.9;
+}
+.services-h2 span{
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.2);
+}
+.services-sub{
+  max-width:320px;
+  font-size:14px;
+  color:var(--steel);
+  line-height:1.7;
+  text-align:right;
+}
+/* Horizontal scroll service showcase */
+.services-track-wrap{
+  overflow:hidden;
+  position:relative;
+}
+.services-track{
+  display:flex;
+  gap:2px;
+  padding:0 80px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  cursor:grab;
+}
+.services-track::-webkit-scrollbar{display:none}
+.services-track.dragging{cursor:grabbing}
+.service-panel{
+  flex:0 0 340px;
+  position:relative;
+  aspect-ratio:9/14;
+  overflow:hidden;
+  background:var(--dark);
+  transition:flex-basis 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.service-panel:hover{flex-basis:440px}
+.service-panel-bg{
+  position:absolute;inset:0;
+  transition:transform 0.6s ease;
+}
+.service-panel:hover .service-panel-bg{transform:scale(1.04)}
+/* Each service panel gets a unique gradient/color accent */
+.sp-1 .service-panel-bg{background:linear-gradient(160deg,#1a1a1a 0%,#0d0d0d 60%,#080808 100%)}
+.sp-2 .service-panel-bg{background:linear-gradient(160deg,#161616 0%,#0f0f0f 60%,#080808 100%)}
+.sp-3 .service-panel-bg{background:linear-gradient(160deg,#181818 0%,#0e0e0e 60%,#080808 100%)}
+.sp-4 .service-panel-bg{background:linear-gradient(160deg,#151515 0%,#0d0d0d 60%,#080808 100%)}
+.sp-5 .service-panel-bg{background:linear-gradient(160deg,#1a1414 0%,#0f0a0a 60%,#080808 100%)}
+.sp-6 .service-panel-bg{background:linear-gradient(160deg,#141414 0%,#0c0c0c 60%,#080808 100%)}
+.sp-7 .service-panel-bg{background:linear-gradient(160deg,#161614 0%,#0f0f0d 60%,#080808 100%)}
+.sp-8 .service-panel-bg{background:linear-gradient(160deg,#141616 0%,#0c0e0e 60%,#080808 100%)}
+.sp-9 .service-panel-bg{background:linear-gradient(160deg,#161414 0%,#0e0c0c 60%,#080808 100%)}
+.service-panel-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 30%, rgba(10,10,10,0.95) 100%);
+  z-index:1;
+}
+.service-panel-icon{
+  position:absolute;top:40px;left:36px;
+  z-index:2;
+  width:48px;height:48px;
+  display:flex;align-items:center;justify-content:center;
+}
+.service-panel-icon svg{
+  width:100%;height:100%;
+  stroke:rgba(255,255,255,0.15);
+  stroke-width:1;
+  fill:none;
+  transition:stroke 0.3s;
+}
+.service-panel:hover .service-panel-icon svg{stroke:var(--red)}
+.service-panel-content{
+  position:absolute;bottom:0;left:0;right:0;
+  z-index:2;
+  padding:36px;
+}
+.service-num{
+  font-family:var(--font-head);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.3em;
+  color:var(--red);
+  margin-bottom:12px;
+}
+.service-name{
+  font-family:var(--font-head);
+  font-size:28px;
+  font-weight:800;
+  text-transform:uppercase;
+  line-height:1.05;
+  color:var(--white);
+  margin-bottom:12px;
+}
+.service-desc{
+  font-size:12px;
+  color:var(--steel);
+  line-height:1.6;
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.5s ease, opacity 0.5s ease, color 0.3s;
+  opacity:0;
+}
+.service-panel:hover .service-desc{max-height:80px;opacity:1;color:var(--silver)}
+.service-arrow{
+  display:flex;align-items:center;gap:8px;
+  margin-top:20px;
+  font-family:var(--font-ui);
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--red);
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity 0.3s, transform 0.3s;
+}
+.service-panel:hover .service-arrow{opacity:1;transform:translateY(0)}
+.service-line{
+  position:absolute;bottom:0;left:0;right:0;
+  height:2px;
+  background:var(--red);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.4s ease;
+}
+.service-panel:hover .service-line{transform:scaleX(1)}
+
+/* WHY CHOOSE US */
+.why{
+  position:relative;
+  padding:200px 0;
+  overflow:hidden;
+}
+.why-bg-num{
+  position:absolute;
+  right:-2%;top:50%;
+  transform:translateY(-50%);
+  font-family:var(--font-head);
+  font-size:clamp(180px,25vw,360px);
+  font-weight:900;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.025);
+  pointer-events:none;
+  line-height:1;
+}
+.why-inner{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 80px;
+}
+.why-header{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:end;
+  margin-bottom:100px;
+}
+.why-h2{
+  font-family:var(--font-head);
+  font-size:clamp(48px,6vw,88px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:0.88;
+}
+.why-h2 em{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.2);
+  font-style:normal;
+}
+.why-intro{
+  font-size:15px;
+  line-height:1.8;
+  color:var(--silver);
+  padding-top:20px;
+}
+/* Large editorial statements */
+.why-statements{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+.why-statement{
+  padding:48px 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  display:grid;
+  grid-template-columns:120px 1fr 200px;
+  gap:40px;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  transition:padding 0.3s;
+}
+.why-statement::before{
+  content:'';
+  position:absolute;left:0;top:0;bottom:0;
+  width:0;
+  background:rgba(200,16,46,0.04);
+  transition:width 0.5s ease;
+}
+.why-statement:hover::before{width:100%}
+.why-statement-num{
+  font-family:var(--font-head);
+  font-size:64px;
+  font-weight:900;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.1);
+  line-height:1;
+  transition:color 0.3s, -webkit-text-stroke 0.3s;
+}
+.why-statement:hover .why-statement-num{
+  color:var(--red);
+  -webkit-text-stroke:none;
+}
+.why-statement-body{}
+.why-statement-title{
+  font-family:var(--font-head);
+  font-size:28px;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.why-statement-text{
+  font-size:13px;
+  color:var(--steel);
+  line-height:1.7;
+  max-width:500px;
+}
+.why-statement-stat{
+  text-align:right;
+}
+.why-stat-big{
+  font-family:var(--font-head);
+  font-size:48px;
+  font-weight:900;
+  color:var(--white);
+  line-height:1;
+}
+.why-stat-big span{color:var(--red)}
+.why-stat-label{
+  font-family:var(--font-ui);
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--steel);
+  margin-top:4px;
+}
+
+/* FEATURED WORK */
+.work{
+  position:relative;
+  padding:160px 0;
+  background:var(--graphite);
+}
+.work-header{
+  max-width:1400px;
+  margin:0 auto 60px;
+  padding:0 80px;
+}
+.work-h2{
+  font-family:var(--font-head);
+  font-size:clamp(56px,7vw,100px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:0.88;
+  margin-bottom:24px;
+}
+.work-h2 em{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.15);
+  font-style:normal;
+}
+.work-sub{
+  color:var(--steel);
+  font-size:13px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  font-family:var(--font-ui);
+  font-weight:500;
+}
+/* Asymmetric masonry-style grid */
+.work-grid{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 80px;
+  display:grid;
+  grid-template-columns:1.4fr 0.8fr 0.8fr;
+  grid-template-rows:auto auto;
+  gap:3px;
+}
+.work-item{
+  position:relative;
+  overflow:hidden;
+  background:var(--dark);
+}
+.work-item:nth-child(1){grid-row:1/3}
+.work-item:nth-child(2){grid-row:1/2}
+.work-item:nth-child(3){grid-row:1/2}
+.work-item:nth-child(4){grid-column:2/3;grid-row:2/3}
+.work-item:nth-child(5){grid-column:3/4;grid-row:2/3}
+.work-img{
+  width:100%;height:100%;
+  min-height:280px;
+  transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.work-item:nth-child(1) .work-img{min-height:580px}
+.work-item:hover .work-img{transform:scale(1.05)}
+/* CSS art car close-ups */
+.work-car-1{
+  background:
+    linear-gradient(160deg, #1a1a1a 0%, #252525 30%, #1a1a1a 60%, #0d0d0d 100%);
+  position:relative;overflow:hidden;
+}
+.work-car-1::after{
+  content:'CERAMIC';
+  position:absolute;bottom:20px;right:20px;
+  font-family:var(--font-head);
+  font-size:11px;
+  letter-spacing:0.3em;
+  color:rgba(255,255,255,0.08);
+}
+.work-car-reflection{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(120deg, transparent 20%, rgba(200,16,46,0.04) 35%, transparent 50%),
+    linear-gradient(220deg, transparent 40%, rgba(255,255,255,0.03) 55%, transparent 70%);
+  animation:reflect 8s ease-in-out infinite alternate;
+}
+@keyframes reflect{
+  0%{opacity:0.5;transform:translateX(-5%)}
+  100%{opacity:1;transform:translateX(5%)}
+}
+.work-car-2{background:linear-gradient(135deg,#161616,#0a0a0a)}
+.work-car-3{background:linear-gradient(225deg,#1e1e1e,#0d0d0d)}
+.work-car-4{background:linear-gradient(45deg,#181818,#0c0c0c)}
+.work-car-5{background:linear-gradient(135deg,#141414,#0a0a0a)}
+.work-item-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(10,10,10,0.9) 100%);
+  opacity:0;
+  transition:opacity 0.4s;
+}
+.work-item:hover .work-item-overlay{opacity:1}
+.work-item-label{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:28px;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity 0.4s, transform 0.4s;
+}
+.work-item:hover .work-item-label{opacity:1;transform:translateY(0)}
+.work-label-type{
+  font-family:var(--font-ui);
+  font-size:9px;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--red);
+  margin-bottom:6px;
+}
+.work-label-name{
+  font-family:var(--font-head);
+  font-size:20px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+/* Shine line animations on work items */
+.work-shine{
+  position:absolute;
+  top:-50%;left:-75%;
+  width:50%;height:200%;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.04) 50%,transparent 60%);
+  transition:left 0.8s ease;
+}
+.work-item:hover .work-shine{left:125%}
+
+/* PROCESS */
+.process{
+  position:relative;
+  padding:200px 0;
+  overflow:hidden;
+}
+.process-bg-line{
+  position:absolute;
+  left:50%;top:0;bottom:0;
+  width:1px;
+  background:linear-gradient(180deg,transparent,rgba(200,16,46,0.15) 20%,rgba(200,16,46,0.15) 80%,transparent);
+  transform:translateX(-50%);
+}
+.process-inner{
+  max-width:1000px;
+  margin:0 auto;
+  padding:0 80px;
+}
+.process-h2{
+  font-family:var(--font-head);
+  font-size:clamp(48px,6vw,80px);
+  font-weight:900;
+  text-transform:uppercase;
+  text-align:center;
+  line-height:0.9;
+  margin-bottom:100px;
+}
+.process-h2 em{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.15);
+  font-style:normal;
+}
+.process-steps{
+  position:relative;
+}
+.process-step{
+  display:grid;
+  grid-template-columns:1fr 60px 1fr;
+  gap:0;
+  margin-bottom:0;
+  position:relative;
+}
+.process-step:nth-child(even) .step-content-left{order:3;text-align:left;padding-left:40px;padding-right:0}
+.process-step:nth-child(even) .step-center{order:2}
+.process-step:nth-child(even) .step-content-right{order:1;text-align:right;padding-right:40px;padding-left:0}
+.step-content-left{
+  padding-right:40px;
+  text-align:right;
+  padding-top:20px;
+  padding-bottom:60px;
+}
+.step-content-right{
+  padding-left:40px;
+  padding-top:20px;
+  padding-bottom:60px;
+}
+.step-center{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.step-dot{
+  width:16px;height:16px;
+  border-radius:50%;
+  background:var(--charcoal);
+  border:2px solid var(--red);
+  position:relative;
+  flex-shrink:0;
+  transition:background 0.3s;
+  margin-top:28px;
+}
+.step-dot::after{
+  content:'';
+  position:absolute;
+  inset:-4px;
+  border-radius:50%;
+  border:1px solid rgba(200,16,46,0.2);
+}
+.step-line{
+  flex:1;
+  width:1px;
+  background:linear-gradient(180deg,var(--red-dim),rgba(200,16,46,0.1));
+  min-height:40px;
+}
+.step-empty{color:transparent}
+.step-tag{
+  font-family:var(--font-ui);
+  font-size:9px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--red);
+  margin-bottom:10px;
+}
+.step-title{
+  font-family:var(--font-head);
+  font-size:28px;
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.step-text{
+  font-size:13px;
+  color:var(--steel);
+  line-height:1.7;
+  max-width:280px;
+}
+.step-content-left .step-text{margin-left:auto}
+
+/* TESTIMONIALS */
+.testimonials{
+  padding:160px 0;
+  background:var(--graphite);
+  overflow:hidden;
+  position:relative;
+}
+.testimonials::before{
+  content:'"';
+  position:absolute;
+  top:-80px;left:60px;
+  font-family:var(--font-head);
+  font-size:500px;
+  font-weight:900;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.025);
+  line-height:1;
+  pointer-events:none;
+}
+.testimonials-inner{
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 80px;
+}
+.testimonials-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:80px;
+}
+.testimonials-h2{
+  font-family:var(--font-head);
+  font-size:clamp(44px,5vw,72px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:0.9;
+}
+.testimonials-nav{
+  display:flex;gap:12px;
+}
+.t-nav-btn{
+  width:48px;height:48px;
+  border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color 0.2s,background 0.2s;
+  cursor:none;
+  background:transparent;
+}
+.t-nav-btn:hover{border-color:var(--red);background:var(--red-glow)}
+.t-nav-btn svg{width:18px;height:18px;stroke:var(--white);stroke-width:1.5;fill:none}
+.testimonials-slider{
+  position:relative;
+  overflow:hidden;
+}
+.testimonials-track{
+  display:flex;
+  transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.testimonial-slide{
+  flex:0 0 100%;
+  display:grid;
+  grid-template-columns:1fr 380px;
+  gap:80px;
+  align-items:start;
+}
+.testimonial-quote{
+  font-family:var(--font-head);
+  font-size:clamp(28px,3.5vw,48px);
+  font-weight:700;
+  line-height:1.15;
+  color:var(--white);
+  letter-spacing:-0.01em;
+}
+.testimonial-quote em{color:var(--red);font-style:normal}
+.testimonial-meta{
+  margin-top:36px;
+}
+.testimonial-name{
+  font-family:var(--font-head);
+  font-size:18px;
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:4px;
+}
+.testimonial-vehicle{
+  font-family:var(--font-ui);
+  font-size:11px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--red);
+}
+.testimonial-stars{
+  display:flex;gap:4px;
+  margin-top:16px;
+}
+.star{
+  width:14px;height:14px;
+  background:var(--red);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.testimonial-visual{
+  position:relative;
+  aspect-ratio:3/4;
+  background:var(--dark);
+  overflow:hidden;
+}
+.testimonial-visual-bg{
+  width:100%;height:100%;
+  background:linear-gradient(160deg,#1e1e1e 0%,#0f0f0f 50%,#080808 100%);
+  position:relative;
+}
+.testimonial-visual-bg::before{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;height:60%;
+  background:linear-gradient(transparent,rgba(10,10,10,0.8));
+}
+.t-badge{
+  position:absolute;
+  top:24px;right:24px;
+  background:var(--red);
+  padding:8px 14px;
+  font-family:var(--font-head);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+.t-dots{
+  display:flex;gap:8px;
+  margin-top:36px;
+}
+.t-dot{
+  width:24px;height:2px;
+  background:rgba(255,255,255,0.15);
+  transition:background 0.3s,width 0.3s;
+  cursor:none;
+}
+.t-dot.active{background:var(--red);width:48px}
+
+/* FAQ */
+.faq{
+  padding:160px 0;
+  overflow:hidden;
+}
+.faq-inner{
+  max-width:900px;
+  margin:0 auto;
+  padding:0 80px;
+}
+.faq-h2{
+  font-family:var(--font-head);
+  font-size:clamp(44px,5vw,72px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:0.9;
+  margin-bottom:80px;
+}
+.faq-h2 em{
+  color:var(--red);
+  font-style:normal;
+  display:block;
+}
+.faq-item{
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  overflow:hidden;
+}
+.faq-q{
+  padding:28px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  cursor:none;
+  background:transparent;
+  width:100%;
+  text-align:left;
+}
+.faq-q-text{
+  font-family:var(--font-head);
+  font-size:22px;
+  font-weight:700;
+  text-transform:uppercase;
+  color:var(--white);
+  line-height:1.1;
+  transition:color 0.2s;
+}
+.faq-q:hover .faq-q-text{color:var(--red)}
+.faq-icon{
+  width:32px;height:32px;
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:border-color 0.2s, background 0.2s, transform 0.35s;
+}
+.faq-icon svg{width:12px;height:12px;stroke:var(--silver);stroke-width:2;fill:none;transition:stroke 0.2s}
+.faq-item.open .faq-icon{border-color:var(--red);background:var(--red);transform:rotate(45deg)}
+.faq-item.open .faq-icon svg{stroke:var(--pure)}
+.faq-a{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.45s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a-inner{
+  padding:0 0 28px;
+  font-size:14px;
+  color:var(--silver);
+  line-height:1.8;
+}
+
+/* FINAL CTA */
+.cta-final{
+  position:relative;
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:var(--black);
+}
+.cta-bg-visual{
+  position:absolute;inset:0;
+}
+.cta-bg-glow{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:800px;height:400px;
+  background:radial-gradient(ellipse at center, rgba(200,16,46,0.12) 0%, transparent 70%);
+  animation:pulse 4s ease-in-out infinite alternate;
+}
+@keyframes pulse{
+  0%{opacity:0.5;transform:translate(-50%,-50%) scale(0.9)}
+  100%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}
+}
+.cta-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(200,16,46,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,16,46,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.cta-content{
+  position:relative;z-index:1;
+  text-align:center;
+  max-width:900px;
+  padding:0 40px;
+}
+.cta-eyebrow{
+  font-family:var(--font-ui);
+  font-size:11px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--red);
+  margin-bottom:28px;
+}
+.cta-h2{
+  font-family:var(--font-head);
+  font-size:clamp(60px,9vw,128px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:0.86;
+  margin-bottom:40px;
+  letter-spacing:-0.02em;
+}
+.cta-h2 em{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.2);
+  font-style:normal;
+  display:block;
+}
+.cta-body{
+  font-size:15px;
+  color:var(--silver);
+  line-height:1.7;
+  max-width:480px;
+  margin:0 auto 48px;
+}
+.cta-actions{
+  display:flex;align-items:center;justify-content:center;gap:24px;
+  flex-wrap:wrap;
+}
+.cta-phone{
+  font-family:var(--font-head);
+  font-size:22px;
+  font-weight:700;
+  color:var(--white);
+  border-bottom:1px solid rgba(255,255,255,0.15);
+  padding-bottom:2px;
+  letter-spacing:0.05em;
+  transition:border-color 0.2s, color 0.2s;
+}
+.cta-phone:hover{border-color:var(--red);color:var(--red)}
+
+/* FOOTER */
+footer{
+  padding:64px 80px 40px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  background:var(--graphite);
+}
+.footer-inner{
+  max-width:1400px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:60px;
+  padding-bottom:48px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.footer-brand-name{
+  font-family:var(--font-head);
+  font-size:28px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  margin-bottom:4px;
+}
+.footer-brand-name span{color:var(--red)}
+.footer-tagline{
+  font-size:12px;
+  color:var(--steel);
+  margin-bottom:24px;
+  letter-spacing:0.05em;
+}
+.footer-address{
+  font-size:13px;
+  color:var(--silver);
+  line-height:1.7;
+}
+.footer-col-title{
+  font-family:var(--font-ui);
+  font-size:9px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--steel);
+  margin-bottom:20px;
+}
+.footer-links{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.footer-links a{
+  font-size:13px;
+  color:var(--silver);
+  transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--red)}
+.footer-bottom{
+  max-width:1400px;
+  margin:0 auto;
+  padding-top:32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.footer-copy{
+  font-size:12px;
+  color:var(--steel);
+}
+.footer-socials{
+  display:flex;gap:16px;
+}
+.social-link{
+  width:36px;height:36px;
+  border:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color 0.2s, background 0.2s;
+}
+.social-link:hover{border-color:var(--red);background:var(--red-glow)}
+.social-link svg{width:16px;height:16px;stroke:var(--silver);stroke-width:1.5;fill:none;transition:stroke 0.2s}
+.social-link:hover svg{stroke:var(--white)}
+
+/* MOBILE CTA */
+.mobile-cta{
+  display:none;
+  position:fixed;
+  bottom:24px;left:50%;
+  transform:translateX(-50%);
+  z-index:500;
+}
+.mobile-cta-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:16px 32px;
+  background:var(--red);
+  color:var(--pure);
+  font-family:var(--font-ui);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  box-shadow:0 8px 32px rgba(200,16,46,0.4);
+  cursor:pointer;
+}
+
+/* LOADING SCREEN */
+.loader{
+  position:fixed;inset:0;
+  background:var(--black);
+  z-index:9997;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+  gap:20px;
+  transition:opacity 0.8s ease, visibility 0.8s ease;
+}
+.loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{
+  font-family:var(--font-head);
+  font-size:48px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  overflow:hidden;
+}
+.loader-logo span{
+  display:inline-block;
+  color:var(--white);
+  animation:loaderChar 1.2s cubic-bezier(0.87,0,0.13,1) forwards;
+  opacity:0;
+  transform:translateY(100%);
+}
+.loader-logo span:nth-child(1){animation-delay:0.05s}
+.loader-logo span:nth-child(2){animation-delay:0.1s}
+.loader-logo span:nth-child(3){animation-delay:0.15s}
+.loader-logo span:nth-child(4){animation-delay:0.2s}
+.loader-logo span:nth-child(5){animation-delay:0.25s}
+.loader-logo span:nth-child(6){animation-delay:0.3s;color:var(--red)}
+.loader-logo span:nth-child(7){animation-delay:0.35s;color:var(--red)}
+.loader-logo span:nth-child(8){animation-delay:0.4s;color:var(--red)}
+.loader-logo span:nth-child(9){animation-delay:0.45s}
+.loader-logo span:nth-child(10){animation-delay:0.5s}
+.loader-logo span:nth-child(11){animation-delay:0.55s}
+@keyframes loaderChar{
+  0%{opacity:0;transform:translateY(100%)}
+  100%{opacity:1;transform:translateY(0)}
+}
+.loader-bar-wrap{
+  width:200px;height:1px;
+  background:rgba(255,255,255,0.1);
+  overflow:hidden;
+}
+.loader-bar{
+  height:100%;
+  background:var(--red);
+  animation:loadBar 1.8s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+}
+@keyframes loadBar{
+  0%{width:0%}
+  100%{width:100%}
+}
+.loader-pct{
+  font-family:var(--font-head);
+  font-size:12px;
+  letter-spacing:0.2em;
+  color:var(--steel);
+  font-weight:600;
+}
+
+/* SCROLL REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* VISUAL ELEMENTS - CSS automotive art */
+.ceramic-sphere{
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(ellipse at 30% 25%, rgba(255,255,255,0.8) 0%, rgba(180,200,220,0.2) 40%, rgba(10,10,10,0.95) 75%, rgba(5,5,5,1) 100%);
+  box-shadow:
+    inset -4px -8px 20px rgba(0,0,0,0.8),
+    inset 4px 4px 10px rgba(255,255,255,0.05),
+    0 4px 30px rgba(0,0,0,0.8);
+}
+
+/* Paint correction shimmer */
+.paint-surface{
+  position:absolute;inset:0;
+  overflow:hidden;
+}
+.paint-surface::before{
+  content:'';
+  position:absolute;
+  top:0;left:-100%;
+  width:60%;height:100%;
+  background:linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.03) 50%, transparent 60%);
+  animation:shimmer 5s ease infinite;
+}
+@keyframes shimmer{
+  0%{left:-60%}
+  100%{left:120%}
+}
+
+/* Responsive */
+@media(max-width:1024px){
+  nav{padding:0 32px}
+  .hero-content{padding:0 40px 60px}
+  .hero-stats{right:40px}
+  .about-inner,.services-header,.work-header,.testimonials-inner,.faq-inner,.why-inner,.process-inner{padding:0 40px}
+  .services-track{padding:0 40px}
+  .work-grid{padding:0 40px}
+  footer{padding:48px 40px 32px}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-width:768px){
+  body{cursor:auto}
+  .cursor,.cursor-ring{display:none}
+  .nav-links{display:none}
+  nav{padding:0 24px}
+  .hero-content{padding:0 24px 80px}
+  .hero-stats{display:none}
+  .hero-scroll-indicator{display:none}
+  .hero-h1{font-size:56px}
+  .about-inner{grid-template-columns:1fr;gap:48px;padding:0 24px}
+  .about-text{padding-left:0}
+  .about-img-frame{aspect-ratio:4/3}
+  .services-header{flex-direction:column;align-items:flex-start;gap:16px;padding:0 24px}
+  .services-sub{text-align:left}
+  .services-track{padding:0 24px}
+  .service-panel{flex:0 0 260px}
+  .why-inner{padding:0 24px}
+  .why-header{grid-template-columns:1fr;gap:20px}
+  .why-statement{grid-template-columns:60px 1fr;gap:20px}
+  .why-statement-stat{display:none}
+  .work-header,.testimonials-inner,.faq-inner,.process-inner{padding:0 24px}
+  .work-grid{padding:0 24px;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto}
+  .work-item:nth-child(1){grid-row:auto;grid-column:1/3}
+  .work-item:nth-child(4),.work-item:nth-child(5){grid-column:auto;grid-row:auto}
+  .testimonial-slide{grid-template-columns:1fr;gap:40px}
+  .testimonial-visual{display:none}
+  .faq-inner{padding:0 24px}
+  .process-bg-line{display:none}
+  .process-step{grid-template-columns:1fr;gap:12px}
+  .step-center{display:none}
+  .process-step:nth-child(even) .step-content-left,.process-step:nth-child(even) .step-content-right{order:0;text-align:left;padding:0}
+  .step-content-left,.step-content-right{padding:0 0 40px;text-align:left}
+  .step-content-left .step-text{margin-left:0}
+  .cta-h2{font-size:52px}
+  .footer-inner{grid-template-columns:1fr;gap:32px;padding:0 0 40px}
+  footer{padding:48px 24px 32px}
+  .footer-bottom{flex-direction:column;gap:20px;text-align:center}
+  .mobile-cta{display:block}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-logo">
+    <span>T</span><span>A</span><span>N</span><span>D</span><span>E</span><span>M</span><span>&nbsp;</span><span>C</span><span>A</span><span>R</span>
+  </div>
+  <div class="loader-bar-wrap">
+    <div class="loader-bar"></div>
+  </div>
+  <div class="loader-pct" id="loaderPct">0%</div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="12" cy="12" r="11" stroke="#c8102e" stroke-width="1"/>
+      <path d="M6 16 L12 8 L18 16" stroke="white" stroke-width="1.5" fill="none"/>
+    </svg>
+    TANDEM <span>CAR</span> HUB
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#work">Our Work</a>
+    <a href="#process">Process</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="tel:4316680221" class="nav-cta">431-668-0221</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-img-scene">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-light-sweep"></div>
+    <div class="hero-car-silhouette">
+      <div class="paint-surface"></div>
+    </div>
+    <!-- Simulated water beads / ceramic coating visual -->
+    <div style="position:absolute;top:15%;left:55%;width:300px;height:200px;opacity:0.6">
+      <div class="ceramic-sphere" style="width:32px;height:32px;top:20%;left:10%"></div>
+      <div class="ceramic-sphere" style="width:18px;height:18px;top:50%;left:30%"></div>
+      <div class="ceramic-sphere" style="width:26px;height:26px;top:15%;left:55%"></div>
+      <div class="ceramic-sphere" style="width:14px;height:14px;top:65%;left:70%"></div>
+      <div class="ceramic-sphere" style="width:22px;height:22px;top:40%;left:80%"></div>
+      <div class="ceramic-sphere" style="width:10px;height:10px;top:75%;left:45%"></div>
+    </div>
+  </div>
+  <div class="hero-bg"></div>
+  
+  <div class="hero-content">
+    <div class="hero-eyebrow">Winnipeg's Finest Auto Studio</div>
+    <h1 class="hero-h1">
+      Built<br>For The<br><em>Obsessed.</em>
+    </h1>
+    <p class="hero-sub">Premium ceramic coatings, paint protection film, window tint, vinyl wraps, and detailing. Your vehicle deserves the best.</p>
+    <div class="hero-actions">
+      <a href="tel:4316680221" class="btn-primary">
+        Book Now
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <a href="#work" class="btn-ghost">
+        View Our Work
+        <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+          <path d="M0 5H16M16 5L12 1M16 5L12 9" stroke="white" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+  
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">9<span>+</span></div>
+      <div class="hero-stat-label">Services Offered</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">5<span>★</span></div>
+      <div class="hero-stat-label">Google Rating</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">166<span>+</span></div>
+      <div class="hero-stat-label">Projects Completed</div>
+    </div>
+  </div>
+  
+  <div class="hero-scroll-indicator">Scroll to Explore</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-bg-text">TANDEM</div>
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-line-accent"></div>
+      <div class="about-img-frame">
+        <div class="about-img-inner">
+          <div class="water-beads">
+            <div class="surface-sheen"></div>
+            <!-- Simulated ceramic coating close-up -->
+            <div style="position:absolute;inset:0;background:linear-gradient(160deg,#202020 0%,#141414 40%,#0a0a0a 100%)">
+              <div style="position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(200,16,46,0.05) 35%,transparent 55%,rgba(255,255,255,0.03) 65%,transparent 80%)"></div>
+            </div>
+            <!-- Water beads scattered -->
+            <div class="ceramic-sphere" style="width:40px;height:40px;top:20%;left:15%"></div>
+            <div class="ceramic-sphere" style="width:24px;height:24px;top:35%;left:45%"></div>
+            <div class="ceramic-sphere" style="width:32px;height:32px;top:55%;left:25%"></div>
+            <div class="ceramic-sphere" style="width:18px;height:18px;top:25%;left:65%"></div>
+            <div class="ceramic-sphere" style="width:28px;height:28px;top:65%;left:60%"></div>
+            <div class="ceramic-sphere" style="width:14px;height:14px;top:45%;left:75%"></div>
+            <div class="ceramic-sphere" style="width:22px;height:22px;top:75%;left:40%"></div>
+            <div class="ceramic-sphere" style="width:12px;height:12px;top:15%;left:80%"></div>
+            <!-- Surface text overlay -->
+            <div style="position:absolute;bottom:40px;left:0;right:0;text-align:center">
+              <div style="font-family:'Barlow Condensed';font-size:11px;letter-spacing:0.3em;color:rgba(255,255,255,0.12);text-transform:uppercase">Ceramic Coating · Water Beading Test</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-float-tag">
+        <div class="about-float-tag-num">5★</div>
+        <div class="about-float-tag-text">Rated in Winnipeg</div>
+      </div>
+    </div>
+    
+    <div class="about-text">
+      <div class="section-eyebrow reveal">Our Story</div>
+      <h2 class="about-h2 reveal reveal-delay-1">
+        No Cheap<br>Work.<br><em>Period.</em>
+      </h2>
+      <p class="about-body reveal reveal-delay-2">
+        At Tandem Car Hub, we believe every vehicle deserves to be treated like a piece of art. Based in Winnipeg's Brookside district, we're an automotive customization studio obsessed with perfection — whether it's a daily driver or a show car, every job gets our full attention.
+      </p>
+      <p class="about-body reveal reveal-delay-3" style="margin-top:-20px">
+        From precision ceramic coatings that make water bead like mercury, to flawless PPF installs and colour-shifting vinyl wraps — we set the standard others try to follow.
+      </p>
+      
+      <div class="about-facts reveal reveal-delay-4">
+        <div class="fact-item">
+          <div class="fact-num">166<em>+</em></div>
+          <div class="fact-label">Posts & Projects</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-num">9<em>+</em></div>
+          <div class="fact-label">Services Available</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-num">5<em>★</em></div>
+          <div class="fact-label">Google Rating</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-num">1<em>stop</em></div>
+          <div class="fact-label">Customization Shop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <h2 class="services-h2 reveal">
+      What We<br><span>Master</span>
+    </h2>
+    <p class="services-sub reveal reveal-delay-1">Drag to explore every service. Each one executed with obsessive attention to detail.</p>
+  </div>
+  
+  <div class="services-track-wrap">
+    <div class="services-track" id="servicesTrack">
+      
+      <!-- Ceramic Coating -->
+      <div class="service-panel sp-1">
+        <div class="service-panel-bg"></div>
+        <div class="service-panel-overlay"></div>
+        <div class="service-panel-icon">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="M12 24 Q24 10 36 24 Q24 38 12 24Z"/><circle cx="24" cy="24" r="4"/></svg>
+        </div>
+        <div class="service-panel-content">
+          <div class="service-num">01</div>
+          <div class="service-name">Ceramic<br>Coating</div>
+          <div class="service-desc">9H hardness protection with hydrophobic properties. Makes water bead like mercury. Lasts years, not months.</div>
+          <div class="service-arrow">Learn More <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5H14M14 5L10 1M14 5L10 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="service-line"></div>
+      </div>
+      
+      <!-- PPF -->
+      <div class="service-panel sp-2">
+        <div class="service-panel-bg"></div>
+        <div class="service-panel-overlay"></div>
+        <div class="service-panel-icon">
+          <svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="2"/><path d="M16 16 L32 16 L32 32 L16 32Z" stroke-dasharray="4,2"/><path d="M20 24 L28 24"/></svg>
+        </div>
+        <div class="service-panel-content">
+          <div class="service-num">02</div>
+          <div class="service-name">Paint<br>Protection<br>Film</div>
+          <div class="service-desc">Self-healing PPF shields your paint from rock chips, scratches, and UV. Invisible armour for your investment.</div>
+          <div class="service-arrow">Learn More <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5H14M14 5L10 1M14 5L10 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="service-line"></div>
+      </div>
+      
+      <!-- Window Tint -->
+      <div class="service-panel sp-3">
+        <div class="service-panel-bg"></div>
+        <div class="service-panel-overlay"></div>
+        <div class="service-panel-icon">
+          <svg viewBox="0 0 48 48"><path d="M8 32 L8 16 Q8 10 14 10 L34 10 Q40 10 40 16 L40 32 Q40 38 34 38 L14 38 Q8 38 8 32Z"/><path d="M8 22 L40 22"/><path d="M16 10 L12 38"/></svg>
+        </div>
+        <div class="service-panel-content">
+          <div class="service-num">03</div>
+          <div class="service-name">Window<br>Tint</div>
+          <div class="service-desc">IR ceramic tint that blocks heat and UV. Blacked-out privacy, cooler cabin, no phone signal interference.</div>
+          <div class="service-arrow">Learn More <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5H14M14 5L10 1M14 5L10 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="service-line"></div>
+      </div>
+      
+      <!-- Vinyl Wrap -->
+      <div class="service-panel sp-4">
+        <div class="service-panel-bg"></div>
+        <div class="service-panel-overlay"></div>
+        <div class="service-panel-icon">
+          <svg viewBox="0 0 48 48"><path d="M10 38 L10 16 Q10 10 18 10 L38 10"/><path d="M14 38 Q14 32 20 32 L40 32 L40 12" stroke-dasharray="3,2"/><path d="M30 20 L40 20"/></svg>
+        </div>
+        <div class="service-panel-content">
+          <div class="service-num">04</div>
+          <div class="service-name">Vinyl<br>Wrapping</div>
+          <div class="service-desc">Full vehicle colour changes, partial wraps, and custom graphics. Matte, gloss, chrome, satin — you choose.</div>
+          <div class="service-arrow">Learn More <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5H14M14 5L10 1M14 5L10 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="service-line"></div>
+      </div>
+      
+      <!-- Detailing -->
+      <div class="service-panel sp-5">
+        <div class="service-panel-bg"></div>
+        <div class="service-panel-overlay"></div>
+        <div class="service-panel-icon">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8" stroke-dasharray="2,2"/><circle cx="24" cy="24" r="2"/></svg>
+        </div>
+        <div class="service-panel-content">
+          <div class="service-num">05</div>
+          <div class="service-name">Premium<br>Detailing</div>
+          <div class="service-desc">Interior and exterior detailing that restores your vehicle to showroom condition. Every surface, every time.</div>
+          <div class="service-arrow">Learn More <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5H14M14 5L10 1M14 5L10 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="service-line"></div>
+      </div>
+      
+      <!-- Dash Cam -->
+      <div class="service-panel sp-6">
+        <div class="service-panel-bg"></div>
+        <div class="service-panel-overlay"></div>
+        <div class="service-panel-icon">
+          <svg viewBox="0 0 48 48"><rect x="8" y="14" width="28" height="20" rx="3"/><circle cx="22" cy="24" r="6"/><circle cx="22" cy="24" r="2"/><path d="M36 18 L42 16 L42 32 L36 30"/></svg>
+        </div>
+        <div class="service-panel-content">
+          <div class="service-num">06</div>
+          <div class="service-name">Dash Cam<br>Install</div>
+          <div class="service-desc">Professional hardwired installation. Clean, hidden wiring. Front, rear, and interior coverage options.</div>
+          <div class="service-arrow">Learn More <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5H14M14 5L10 1M14 5L10 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="service-line"></div>
+      </div>
+      
+      <!-- Headlight Restoration -->
+      <div class="service-panel sp-7">
+        <div class="service-panel-bg"></div>
+        <div class="service-panel-overlay"></div>
+        <div class="service-panel-icon">
+          <svg viewBox="0 0 48 48"><ellipse cx="20" cy="24" rx="12" ry="14"/><path d="M32 20 L44 14"/><path d="M32 24 L46 24"/><path d="M32 28 L44 34"/></svg>
+        </div>
+        <div class="service-panel-content">
+          <div class="service-num">07</div>
+          <div class="service-name">Headlight<br>Restoration</div>
+          <div class="service-desc">Before & after that speaks for itself. Faded, yellowed headlights restored to crystal clarity.</div>
+          <div class="service-arrow">Learn More <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5H14M14 5L10 1M14 5L10 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="service-line"></div>
+      </div>
+      
+      <!-- Custom Mats -->
+      <div class="service-panel sp-8">
+        <div class="service-panel-bg"></div>
+        <div class="service-panel-overlay"></div>
+        <div class="service-panel-icon">
+          <svg viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="22" rx="4"/><path d="M14 20 L34 20"/><path d="M14 24 L34 24"/><path d="M14 28 L34 28"/><path d="M14 32 L26 32"/></svg>
+        </div>
+        <div class="service-panel-content">
+          <div class="service-num">08</div>
+          <div class="service-name">Custom<br>Car Mats</div>
+          <div class="service-desc">Edge-to-edge custom floor mats fitted precisely to your vehicle. Protect your interior in style.</div>
+          <div class="service-arrow">Learn More <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5H14M14 5L10 1M14 5L10 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="service-line"></div>
+      </div>
+      
+      <!-- Seat Covers -->
+      <div class="service-panel sp-9">
+        <div class="service-panel-bg"></div>
+        <div class="service-panel-overlay"></div>
+        <div class="service-panel-icon">
+          <svg viewBox="0 0 48 48"><path d="M10 38 L10 16 Q10 8 18 8 L30 8 Q38 8 38 16 L38 28 Q38 38 28 38Z"/><path d="M14 22 Q24 18 34 22"/><path d="M12 30 L36 30"/></svg>
+        </div>
+        <div class="service-panel-content">
+          <div class="service-num">09</div>
+          <div class="service-name">Seat<br>Covers</div>
+          <div class="service-desc">Premium seat covers that protect and elevate your interior. Custom fit for luxury and truck vehicles.</div>
+          <div class="service-arrow">Learn More <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5H14M14 5L10 1M14 5L10 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="service-line"></div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+  <div class="why-bg-num">TCH</div>
+  <div class="why-inner">
+    <div class="why-header">
+      <h2 class="why-h2 reveal">
+        The Tandem<br><em>Difference</em>
+      </h2>
+      <p class="why-intro reveal reveal-delay-1">
+        We don't just do auto work. We raise the standard for what automotive customization should feel like in Winnipeg.
+      </p>
+    </div>
+    
+    <div class="why-statements">
+      <div class="why-statement reveal">
+        <div class="why-statement-num">01</div>
+        <div class="why-statement-body">
+          <div class="why-statement-title">We Don't Rush Your Vehicle</div>
+          <p class="why-statement-text">Every job gets the time it deserves. No cutting corners, no overselling. Just proper work done right.</p>
+        </div>
+        <div class="why-statement-stat">
+          <div class="why-stat-big">100<span>%</span></div>
+          <div class="why-stat-label">Dedicated Attention</div>
+        </div>
+      </div>
+      
+      <div class="why-statement reveal reveal-delay-1">
+        <div class="why-statement-num">02</div>
+        <div class="why-statement-body">
+          <div class="why-statement-title">Premium Products Only</div>
+          <p class="why-statement-text">We use industry-leading brands like Crystal Serum for ceramic coatings. If it doesn't make the cut, we don't use it.</p>
+        </div>
+        <div class="why-statement-stat">
+          <div class="why-stat-big">9<span>H</span></div>
+          <div class="why-stat-label">Ceramic Hardness</div>
+        </div>
+      </div>
+      
+      <div class="why-statement reveal reveal-delay-2">
+        <div class="why-statement-num">03</div>
+        <div class="why-statement-body">
+          <div class="why-statement-title">All Vehicles Welcome</div>
+          <p class="why-statement-text">Luxury SUVs, performance cars, daily drivers, trucks — if you love your vehicle, we'll treat it accordingly.</p>
+        </div>
+        <div class="why-statement-stat">
+          <div class="why-stat-big">All<span>+</span></div>
+          <div class="why-stat-label">Vehicle Types</div>
+        </div>
+      </div>
+      
+      <div class="why-statement reveal reveal-delay-3">
+        <div class="why-statement-num">04</div>
+        <div class="why-statement-body">
+          <div class="why-statement-title">One Location, Everything You Need</div>
+          <p class="why-statement-text">PPF, tint, wrap, ceramic, detailing, dash cams, mats, seat covers — stop shopping around. We do it all.</p>
+        </div>
+        <div class="why-statement-stat">
+          <div class="why-stat-big">9<span>+</span></div>
+          <div class="why-stat-label">Services In-House</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section class="work" id="work">
+  <div class="work-header">
+    <h2 class="work-h2 reveal">
+      Featured<br><em>Work</em>
+    </h2>
+    <p class="work-sub reveal reveal-delay-1">// Selected Projects from Winnipeg & Area</p>
+  </div>
+  
+  <div class="work-grid">
+    <!-- Item 1 - Large -->
+    <div class="work-item">
+      <div class="work-img work-car-1">
+        <div class="work-car-reflection"></div>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+          <div style="text-align:center">
+            <div style="font-family:'Barlow Condensed';font-size:clamp(48px,8vw,80px);font-weight:900;color:rgba(255,255,255,0.04);letter-spacing:0.1em;text-transform:uppercase;line-height:1">CERAMIC</div>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);display:flex;gap:8px">
+          <div class="ceramic-sphere" style="position:relative;width:24px;height:24px"></div>
+          <div class="ceramic-sphere" style="position:relative;width:18px;height:18px;margin-top:4px"></div>
+          <div class="ceramic-sphere" style="position:relative;width:28px;height:28px"></div>
+          <div class="ceramic-sphere" style="position:relative;width:16px;height:16px;margin-top:6px"></div>
+          <div class="ceramic-sphere" style="position:relative;width:22px;height:22px"></div>
+        </div>
+      </div>
+      <div class="work-shine"></div>
+      <div class="work-item-overlay"></div>
+      <div class="work-item-label">
+        <div class="work-label-type">Ceramic Coating</div>
+        <div class="work-label-name">Full Vehicle Treatment</div>
+      </div>
+    </div>
+    
+    <!-- Item 2 -->
+    <div class="work-item">
+      <div class="work-img work-car-2" style="background:linear-gradient(135deg,#1c1218 0%,#100a0d 50%,#080508 100%)">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(200,16,46,0.06) 60%,transparent 80%)"></div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="5" width="70" height="70" rx="4" stroke="rgba(200,16,46,0.2)" stroke-width="0.5"/>
+            <rect x="15" y="15" width="50" height="50" rx="2" stroke="rgba(255,255,255,0.06)" stroke-width="0.5"/>
+            <path d="M20 50 Q40 25 60 50" stroke="rgba(255,255,255,0.08)" stroke-width="0.5" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="work-shine"></div>
+      <div class="work-item-overlay"></div>
+      <div class="work-item-label">
+        <div class="work-label-type">Paint Protection Film</div>
+        <div class="work-label-name">Full Front Coverage</div>
+      </div>
+    </div>
+    
+    <!-- Item 3 -->
+    <div class="work-item">
+      <div class="work-img work-car-3" style="background:linear-gradient(225deg,#0d0d0d 0%,#181818 50%,#0a0a0a 100%)">
+        <div style="position:absolute;inset:0">
+          <div style="position:absolute;top:30%;left:20%;right:20%;bottom:30%;border:0.5px solid rgba(255,255,255,0.06)"></div>
+          <div style="position:absolute;top:35%;left:25%;right:25%;bottom:35%;background:rgba(0,0,0,0.4)"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.6) 80%)"></div>
+        </div>
+      </div>
+      <div class="work-shine"></div>
+      <div class="work-item-overlay"></div>
+      <div class="work-item-label">
+        <div class="work-label-type">Window Tint — IR Ceramic</div>
+        <div class="work-label-name">Blacked Out Privacy</div>
+      </div>
+    </div>
+    
+    <!-- Item 4 -->
+    <div class="work-item">
+      <div class="work-img work-car-4" style="background:linear-gradient(45deg,#0a0c0a 0%,#141814 50%,#090b09 100%)">
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0%,transparent 48%,rgba(255,255,255,0.01) 50%,transparent 52%)"></div>
+      </div>
+      <div class="work-shine"></div>
+      <div class="work-item-overlay"></div>
+      <div class="work-item-label">
+        <div class="work-label-type">Vinyl Wrap</div>
+        <div class="work-label-name">Full Colour Change</div>
+      </div>
+    </div>
+    
+    <!-- Item 5 -->
+    <div class="work-item">
+      <div class="work-img work-car-5" style="background:linear-gradient(135deg,#0c0c0a 0%,#161612 50%,#0a0a08 100%)">
+        <div style="position:absolute;inset:0">
+          <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,rgba(200,16,46,0.4),transparent)"></div>
+        </div>
+      </div>
+      <div class="work-shine"></div>
+      <div class="work-item-overlay"></div>
+      <div class="work-item-label">
+        <div class="work-label-type">Premium Detailing</div>
+        <div class="work-label-name">Perfectly Detailed</div>
+      </div>
+    </div>
+  </div>
+  
+  <div style="text-align:center;margin-top:64px">
+    <a href="https://www.instagram.com/tandem_car_hub/" target="_blank" class="btn-ghost" style="display:inline-flex;gap:12px;align-items:center;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:#888">
+      See More on Instagram
+      <svg width="18" height="10" viewBox="0 0 18 10" fill="none"><path d="M0 5H16M16 5L12 1M16 5L12 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-bg-line"></div>
+  <div class="process-inner">
+    <h2 class="process-h2 reveal">
+      How It<br><em>Happens</em>
+    </h2>
+    
+    <div class="process-steps">
+      
+      <div class="process-step">
+        <div class="step-content-left">
+          <div class="step-tag">Step One</div>
+          <div class="step-title">Book Your Consult</div>
+          <p class="step-text">Call or DM us with your vehicle and what you're looking for. We'll give you honest advice, not an upsell.</p>
+        </div>
+        <div class="step-center">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content-right step-empty">
+          <div style="color:transparent">—</div>
+        </div>
+      </div>
+      
+      <div class="process-step">
+        <div class="step-content-left step-empty">
+          <div style="color:transparent">—</div>
+        </div>
+        <div class="step-center">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content-right">
+          <div class="step-tag">Step Two</div>
+          <div class="step-title">Vehicle Inspection</div>
+          <p class="step-text">We assess your paint, surface condition, and requirements. Every vehicle tells us what it needs.</p>
+        </div>
+      </div>
+      
+      <div class="process-step">
+        <div class="step-content-left">
+          <div class="step-tag">Step Three</div>
+          <div class="step-title">The Work Begins</div>
+          <p class="step-text">From decontamination to final coat — every stage is meticulous. No shortcuts, no compromises.</p>
+        </div>
+        <div class="step-center">
+          <div class="step-dot"></div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content-right step-empty">
+          <div style="color:transparent">—</div>
+        </div>
+      </div>
+      
+      <div class="process-step">
+        <div class="step-content-left step-empty">
+          <div style="color:transparent">—</div>
+        </div>
+        <div class="step-center">
+          <div class="step-dot"></div>
+        </div>
+        <div class="step-content-right">
+          <div class="step-tag">Step Four</div>
+          <div class="step-title">Drive Away Proud</div>
+          <p class="step-text">Final inspection, care instructions, and handoff. Your vehicle leaves looking better than the day it was built.</p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header">
+      <h2 class="testimonials-h2 reveal">
+        What They<br>Say
+      </h2>
+      <div class="testimonials-nav">
+        <button class="t-nav-btn" id="tPrev" aria-label="Previous testimonial">
+          <svg viewBox="0 0 18 18"><path d="M11 4L6 9L11 14" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+        </button>
+        <button class="t-nav-btn" id="tNext" aria-label="Next testimonial">
+          <svg viewBox="0 0 18 18"><path d="M7 4L12 9L7 14" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+        </button>
+      </div>
+    </div>
+    
+    <div class="testimonials-slider">
+      <div class="testimonials-track" id="tTrack">
+        
+        <div class="testimonial-slide">
+          <div>
+            <p class="testimonial-quote">"Got my Outlander done — ceramic tint and custom floor mats. The shop is <em>professional, clean</em>, and the results exceeded my expectations. This is the only place I trust in Winnipeg."</p>
+            <div class="testimonial-meta">
+              <div class="testimonial-name">Jordan M.</div>
+              <div class="testimonial-vehicle">2023 Mitsubishi Outlander</div>
+              <div class="testimonial-stars">
+                <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-visual">
+            <div class="testimonial-visual-bg">
+              <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1e1414 0%,#0f0808 60%,#080808 100%)"></div>
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+                <div style="font-family:'Barlow Condensed';font-size:72px;font-weight:900;color:rgba(200,16,46,0.06);text-transform:uppercase">IR<br>TINT</div>
+              </div>
+            </div>
+            <div class="t-badge">5★ Google</div>
+          </div>
+        </div>
+        
+        <div class="testimonial-slide">
+          <div>
+            <p class="testimonial-quote">"Brought my truck in for a windshield sticker and left wanting a full wrap. The team is <em>knowledgeable and passionate</em>. Best auto shop experience I've had anywhere."</p>
+            <div class="testimonial-meta">
+              <div class="testimonial-name">Mike R.</div>
+              <div class="testimonial-vehicle">2022 Ram 1500 TRX</div>
+              <div class="testimonial-stars">
+                <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-visual">
+            <div class="testimonial-visual-bg">
+              <div style="position:absolute;inset:0;background:linear-gradient(160deg,#0e1014 0%,#070a0f 60%,#050608 100%)"></div>
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+                <div style="font-family:'Barlow Condensed';font-size:60px;font-weight:900;color:rgba(200,16,46,0.06);text-transform:uppercase;text-align:center;line-height:1">VINYL<br>WRAP</div>
+              </div>
+            </div>
+            <div class="t-badge">5★ Google</div>
+          </div>
+        </div>
+        
+        <div class="testimonial-slide">
+          <div>
+            <p class="testimonial-quote">"Headlight restoration was <em>night and day</em>. I've been to three places before — nobody came close to the results Tandem delivered. I won't go anywhere else for my car ever again."</p>
+            <div class="testimonial-meta">
+              <div class="testimonial-name">Sarah K.</div>
+              <div class="testimonial-vehicle">2018 Honda Pilot</div>
+              <div class="testimonial-stars">
+                <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-visual">
+            <div class="testimonial-visual-bg">
+              <div style="position:absolute;inset:0;background:linear-gradient(160deg,#141416 0%,#0d0d10 60%,#080808 100%)"></div>
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+                <div style="font-family:'Barlow Condensed';font-size:52px;font-weight:900;color:rgba(200,16,46,0.06);text-transform:uppercase;text-align:center;line-height:1">HEAD<br>LIGHT</div>
+              </div>
+            </div>
+            <div class="t-badge">5★ Google</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <div class="t-dots" id="tDots">
+      <div class="t-dot active" data-index="0"></div>
+      <div class="t-dot" data-index="1"></div>
+      <div class="t-dot" data-index="2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <h2 class="faq-h2 reveal">
+      Questions<br><em>Answered.</em>
+    </h2>
+    
+    <div class="faq-list">
+      
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">How long does ceramic coating take?</span>
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><path d="M6 1V11M1 6H11" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">Ceramic coating typically takes 1–3 days depending on the condition of your paint and the package you choose. Paint correction beforehand is key to a perfect result — we don't skip this step.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">What's the difference between PPF and ceramic coating?</span>
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><path d="M6 1V11M1 6H11" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">PPF (Paint Protection Film) is a physical film that protects against rock chips, scratches, and physical damage. Ceramic coating is a chemical bond that adds hydrophobic properties, UV protection, and gloss enhancement. Many clients choose to combine both for maximum protection.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Do you work on all vehicle types?</span>
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><path d="M6 1V11M1 6H11" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">Yes — luxury sedans, pickup trucks, SUVs, performance cars, and daily drivers. Every vehicle gets the same level of care and attention regardless of make or model.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">How do I book an appointment?</span>
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><path d="M6 1V11M1 6H11" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">Call or text us at 431-668-0221, or send a DM on Instagram. We'll get back to you quickly with availability and pricing for your specific vehicle and service.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Where are you located?</span>
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><path d="M6 1V11M1 6H11" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">We're at 1995 Brookside Blvd, Unit 109 & 110 in Winnipeg, Manitoba. Easy access, ample parking, and a clean professional shop environment.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Can I see pricing before booking?</span>
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><path d="M6 1V11M1 6H11" stroke-linecap="round"/></svg></div>
+        </button>
+        <div class="faq-a">
+          <p class="faq-a-inner">We have pricing available on our Instagram highlight. Pricing depends on vehicle size and service package. Contact us directly for an accurate quote on your specific vehicle — we'll be upfront with zero surprises.</p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-final" id="book">
+  <div class="cta-bg-visual">
+    <div class="cta-grid-bg"></div>
+    <div class="cta-bg-glow"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0.8) 0%,transparent 30%,transparent 70%,rgba(10,10,10,0.8) 100%)"></div>
+  </div>
+  <div class="cta-content">
+    <div class="cta-eyebrow">Winnipeg, Manitoba · Est. 2024</div>
+    <h2 class="cta-h2 reveal">
+      Your Car<br>Deserves<br><em>Better.</em>
+    </h2>
+    <p class="cta-body reveal reveal-delay-1">Stop settling. Book Winnipeg's most detail-obsessed automotive customization team today.</p>
+    <div class="cta-actions reveal reveal-delay-2">
+      <a href="tel:4316680221" class="btn-primary" style="font-size:13px;padding:18px 44px">
+        Call 431-668-0221
+      </a>
+      <a href="https://www.instagram.com/tandem_car_hub/" target="_blank" class="cta-phone">DM on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">TANDEM <span>CAR</span> HUB</div>
+      <div class="footer-tagline">Quality &amp; Style for Your Ride</div>
+      <div class="footer-address">
+        1995 Brookside Blvd<br>
+        Unit 109 &amp; 110<br>
+        Winnipeg, Manitoba
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Ceramic Coating</a></li>
+        <li><a href="#services">Paint Protection Film</a></li>
+        <li><a href="#services">Window Tint</a></li>
+        <li><a href="#services">Vinyl Wrapping</a></li>
+        <li><a href="#services">Premium Detailing</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">More Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Dash Cam Install</a></li>
+        <li><a href="#services">Headlight Restoration</a></li>
+        <li><a href="#services">Custom Car Mats</a></li>
+        <li><a href="#services">Seat Covers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="tel:4316680221">431-668-0221</a></li>
+        <li><a href="https://www.instagram.com/tandem_car_hub/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@tandemcarhub" target="_blank">TikTok</a></li>
+        <li><a href="https://linktr.ee/tandemcarhub" target="_blank">Linktree</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Tandem Car Hub. All rights reserved. Winnipeg, Manitoba.</div>
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/tandem_car_hub/" target="_blank" class="social-link" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@tandemcarhub" target="_blank" class="social-link" aria-label="TikTok">
+        <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE CTA -->
+<div class="mobile-cta">
+  <a href="tel:4316680221" class="mobile-cta-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.53 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.92-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Book Now · 431-668-0221
+  </a>
+</div>
+
+<script>
+// LOADER
+const loader = document.getElementById('loader');
+const loaderPct = document.getElementById('loaderPct');
+let pct = 0;
+const loaderInterval = setInterval(() => {
+  pct += Math.random() * 15;
+  if(pct > 100) pct = 100;
+  loaderPct.textContent = Math.floor(pct) + '%';
+  if(pct === 100){
+    clearInterval(loaderInterval);
+    setTimeout(() => {
+      loader.classList.add('hidden');
+    }, 400);
+  }
+}, 120);
+
+// CURSOR
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+if(cursor && cursorRing){
+  let cx = 0, cy = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    cx = e.clientX; cy = e.clientY;
+    cursor.style.left = cx + 'px';
+    cursor.style.top = cy + 'px';
+  });
+  function animRing(){
+    rx += (cx - rx) * 0.12;
+    ry += (cy - ry) * 0.12;
+    cursorRing.style.left = rx + 'px';
+    cursorRing.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a,button,.service-panel,.work-item,.faq-q').forEach(el => {
+    el.addEventListener('mouseenter', () => {cursor.classList.add('hover');cursorRing.classList.add('hover')});
+    el.addEventListener('mouseleave', () => {cursor.classList.remove('hover');cursorRing.classList.remove('hover')});
+  });
+}
+
+// NAV scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// SCROLL REVEAL
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+}, {threshold: 0.12});
+revealEls.forEach(el => revealObserver.observe(el));
+
+// SERVICES DRAG SCROLL
+const track = document.getElementById('servicesTrack');
+if(track){
+  let isDown = false, startX, scrollLeft;
+  track.addEventListener('mousedown', e => {
+    isDown = true; track.classList.add('dragging');
+    startX = e.pageX - track.offsetLeft;
+    scrollLeft = track.scrollLeft;
+  });
+  document.addEventListener('mouseup', () => {isDown = false; track.classList.remove('dragging')});
+  track.addEventListener('mousemove', e => {
+    if(!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - track.offsetLeft;
+    track.scrollLeft = scrollLeft - (x - startX) * 1.5;
+  });
+}
+
+// TESTIMONIALS SLIDER
+let tCurrent = 0;
+const tTotal = 3;
+const tTrack = document.getElementById('tTrack');
+const tDots = document.querySelectorAll('.t-dot');
+function setSlide(n){
+  tCurrent = (n + tTotal) % tTotal;
+  tTrack.style.transform = `translateX(-${tCurrent * 100}%)`;
+  tDots.forEach((d,i) => d.classList.toggle('active', i === tCurrent));
+}
+document.getElementById('tPrev')?.addEventListener('click', () => setSlide(tCurrent - 1));
+document.getElementById('tNext')?.addEventListener('click', () => setSlide(tCurrent + 1));
+tDots.forEach(d => d.addEventListener('click', () => setSlide(+d.dataset.index)));
+setInterval(() => setSlide(tCurrent + 1), 5000);
+
+// FAQ ACCORDION
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// PARALLAX on hero
+window.addEventListener('scroll', () => {
+  const heroSection = document.getElementById('hero');
+  const scrolled = window.scrollY;
+  if(heroSection && scrolled < window.innerHeight){
+    const bg = heroSection.querySelector('.hero-img-scene');
+    if(bg) bg.style.transform = `translateY(${scrolled * 0.3}px)`;
+  }
+});
+
+// Mouse parallax on hero
+const heroSection = document.getElementById('hero');
+if(heroSection){
+  heroSection.addEventListener('mousemove', e => {
+    const rect = heroSection.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const lightSweep = heroSection.querySelector('.hero-light-sweep');
+    if(lightSweep){
+      lightSweep.style.transform = `translate(${x * 30}px, ${y * 20}px)`;
+    }
+  });
+}
+</script>
+</body>
+</html>
